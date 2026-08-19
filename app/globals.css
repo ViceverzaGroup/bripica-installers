@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --nav-h: 76px;
+}
+
+@layer base {
+  * { -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
+  body {
+    @apply bg-cream text-navy-900 font-sans antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { @apply bg-solar-500 text-navy-950; }
+  h1, h2, h3, h4 { @apply font-display tracking-tightest; text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track { @apply bg-cream-100; }
+  ::-webkit-scrollbar-thumb { @apply bg-navy-700 rounded-full border-[3px] border-solid border-cream-100; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-navy-600; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8; }
+  .section { @apply py-20 sm:py-28 lg:py-36; }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em];
+  }
+
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-semibold
+           transition-all duration-300 ease-out will-change-transform disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-solar {
+    @apply btn bg-solar-500 text-navy-950 shadow-[0_10px_30px_-10px_rgba(247,183,51,0.9)]
+           hover:bg-solar-400 hover:-translate-y-0.5 hover:shadow-[0_18px_45px_-12px_rgba(247,183,51,0.95)];
+  }
+  .btn-navy {
+    @apply btn bg-navy-800 text-cream hover:bg-navy-700 hover:-translate-y-0.5 shadow-lift;
+  }
+  .btn-ghost {
+    @apply btn border border-navy-200 bg-white/60 text-navy-800 backdrop-blur hover:border-navy-400 hover:bg-white;
+  }
+  .btn-ghost-dark {
+    @apply btn border border-white/25 bg-white/5 text-cream backdrop-blur hover:border-solar-500/60 hover:bg-white/10;
+  }
+
+  .card {
+    @apply relative overflow-hidden rounded-3xl border border-navy-100 bg-white p-7 shadow-card
+           transition-all duration-500;
+  }
+  .card-dark {
+    @apply relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur-xl;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-navy-200 bg-white px-4 py-3.5 text-[15px] text-navy-900
+           outline-none transition placeholder:text-navy-300
+           focus:border-solar-500 focus:ring-4 focus:ring-solar-500/20;
+  }
+  .field-dark {
+    @apply w-full rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3.5 text-[15px] text-cream
+           outline-none transition placeholder:text-navy-200/50 backdrop-blur
+           focus:border-solar-500 focus:ring-4 focus:ring-solar-500/20;
+  }
+
+  .label { @apply mb-2 block text-[13px] font-semibold text-navy-600; }
+  .label-dark { @apply mb-2 block text-[13px] font-semibold text-navy-100/80; }
+}
+
+@layer utilities {
+  .text-gradient-solar {
+    @apply bg-gradient-to-br from-solar-400 via-solar-500 to-ember-500 bg-clip-text text-transparent;
+  }
+  .text-gradient-navy {
+    @apply bg-gradient-to-br from-navy-600 to-navy-900 bg-clip-text text-transparent;
+  }
+
+  /* Grano sutil que evita el aspecto "plano de plantilla" */
+  .noise::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  /* Tratamiento duotono de marca sobre fotografia */
+  .duotone {
+    filter: grayscale(1) contrast(1.12) brightness(0.82);
+  }
+
+  .mask-fade-b { mask-image: linear-gradient(to bottom, black 55%, transparent 100%); }
+  .mask-fade-r { mask-image: linear-gradient(to right, black 70%, transparent 100%); }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 62px 62px;
+  }
+  .grid-lines-light {
+    background-image:
+      linear-gradient(to right, rgba(10,33,56,0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(10,33,56,0.05) 1px, transparent 1px);
+    background-size: 62px 62px;
+  }
+}
+
+/* Leaflet: adaptamos el mapa al lenguaje visual de la marca */
+.leaflet-container { background: #0A2138; font-family: var(--font-body), sans-serif; }
+.leaflet-control-attribution { font-size: 9px !important; background: rgba(6,23,38,0.65) !important; color: #93a9bd !important; }
+.leaflet-control-attribution a { color: #cbd8e4 !important; }
+.leaflet-bar a { background: #0E2E4C !important; color: #FAF6EF !important; border-color: rgba(255,255,255,0.12) !important; }
+.leaflet-bar a:hover { background: #144063 !important; }
+
+/**
+ * Entrada del hero en CSS puro.
+ * Va dentro de "no-preference" a proposito: si el usuario (o su sistema) tiene las
+ * animaciones desactivadas, el titular se muestra directamente en vez de depender
+ * de que una animacion llegue a ejecutarse. El contenido nunca queda invisible.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.85s cubic-bezier(0.21, 0.65, 0.32, 1) both;
+  }
+}
+
+/* Red de seguridad: pasados 2,2 s el hero se muestra si o si, haya animado o no. */
+.entrance-done .rise {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0.55em); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,11 @@
+*.log
+.DS_Store
+.env.*.local
+.env.local
+.next
+.next/
+.vercel/
+data/leads.json
+dist/
+node_modules
+node_modules/
